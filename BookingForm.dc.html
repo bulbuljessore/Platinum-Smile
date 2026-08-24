@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body { margin: 0; font-family: 'Figtree', sans-serif; background: #16181a; }
+a { color: #5ed374; text-decoration: none; }
+a:hover { color: #8ce39d; }
+</style>
+</helmet>
+
+<div style="font-family:'Figtree',sans-serif; background:#1c2022; border:1px solid #2b2f31; border-radius:14px; padding:clamp(20px,3vw,32px); color:#e9eae7;">
+  <sc-if value="{{ notSubmitted }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; flex-wrap:wrap;">
+      <p style="margin:0; font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#7d827e;">Step {{ step }} of 3 · {{ stepName }}</p>
+      <p style="margin:0; font-size:12px; color:#7d827e;">Takes about a minute</p>
+    </div>
+    <div style="height:4px; border-radius:999px; background:#2b2f31; margin-bottom:26px; overflow:hidden;">
+      <div style="height:4px; border-radius:999px; background:#2fae4f; width:{{ stepPct }}; transition:width .4s ease;"></div>
+    </div>
+
+    <sc-if value="{{ isStep1 }}" hint-placeholder-val="{{ true }}">
+      <p style="margin:0 0 12px; font-weight:700; font-size:16px; color:#ffffff;">What do you need seen to?</p>
+      <div style="display:flex; flex-wrap:wrap; gap:9px; margin-bottom:26px;">
+        <button onClick="{{ pickReason.checkup }}" style="cursor:pointer; font-family:'Figtree',sans-serif; font-size:14.5px; font-weight:600; color:#ffffff; padding:12px 16px; min-height:44px; border-radius:8px; border:1.5px solid {{ reasonBd.checkup }}; background:{{ reasonBg.checkup }}; transition:border-color .2s, background .2s;">{{ reasonMark.checkup }}Check-up &amp; clean</button>
+        <button onClick="{{ pickReason.pain }}" style="cursor:pointer; font-family:'Figtree',sans-serif; font-size:14.5px; font-weight:600; color:#ffffff; padding:12px 16px; min-height:44px; border-radius:8px; border:1.5px solid {{ reasonBd.pain }}; background:{{ reasonBg.pain }}; transition:border-color .2s, background .2s;">{{ reasonMark.pain }}Toothache or emergency</button>
+        <button onClick="{{ pickReason.cosmetic }}" style="cursor:pointer; font-family:'Figtree',sans-serif; font-size:14.5px; font-weight:600; color:#ffffff; padding:12px 16px; min-height:44px; border-radius:8px; border:1.5px solid {{ reasonBd.cosmetic }}; background:{{ reasonBg.cosmetic }}; transition:border-color .2s, background .2s;">{{ reasonMark.cosmetic }}Cosmetic or whitening</button>
+        <button onClick="{{ pickReason.align }}" style="cursor:pointer; font-family:'Figtree',sans-serif; font-size:14.5px; font-weight:600; color:#ffffff; padding:12px 16px; min-height:44px; border-radius:8px; border:1.5px solid {{ reasonBd.align }}; background:{{ reasonBg.align }}; transition:border-color .2s, background .2s;">{{ reasonMark.align }}Invisalign or braces</button>
+        <button onClick="{{ pickReason.implant }}" style="cursor:pointer; font-family:'Figtree',sans-serif; font-size:14.5px; font-weight:600; color:#ffffff; padding:12px 16px; min-height:44px; border-radius:8px; border:1.5px solid {{ reasonBd.implant }}; background:{{ reasonBg.implant }}; transition:border-color .2s, background .2s;">{{ reasonMark.implant }}Missing teeth or implants</button>
+        <button onClick="{{ pickReason.kids }}" style="cursor:pointer; font-family:'Figtree',sans-serif; font-size:14.5px; font-weight:600; color:#ffffff; padding:12px 16px; min-height:44px; border-radius:8px; border:1.5px solid {{ reasonBd.kids }}; background:{{ reasonBg.kids }}; transition:border-color .2s, background .2s;">{{ reasonMark.kids }}A child's visit</button>
+      </div>
+      <p style="margin:0 0 12px; font-weight:700; font-size:16px; color:#ffffff;">Have you been to us before?</p>
+      <div style="display:flex; flex-wrap:wrap; gap:9px;">
+        <button onClick="{{ pickPatient.new }}" style="cursor:pointer; font-family:'Figtree',sans-serif; font-size:14.5px; font-weight:600; color:#ffffff; padding:12px 16px; min-height:44px; border-radius:8px; border:1.5px solid {{ patientBd.new }}; background:{{ patientBg.new }}; transition:border-color .2s, background .2s;">{{ patientMark.new }}I'm a new patient</button>
+        <button onClick="{{ pickPatient.existing }}" style="cursor:pointer; font-family:'Figtree',sans-serif; font-size:14.5px; font-weight:600; color:#ffffff; padding:12px 16px; min-height:44px; border-radius:8px; border:1.5px solid {{ patientBd.existing }}; background:{{ patientBg.existing }}; transition:border-color .2s, background .2s;">{{ patientMark.existing }}I'm already a patient</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isStep2 }}" hint-placeholder-val="{{ false }}">
+      <p style="margin:0 0 12px; font-weight:700; font-size:16px; color:#ffffff;">Anyone you'd like to see?</p>
+      <div style="display:flex; flex-wrap:wrap; gap:9px; margin-bottom:26px;">
+        <button onClick="{{ pickDentist.any }}" style="cursor:pointer; font-family:'Figtree',sans-serif; font-size:14.5px; font-weight:600; color:#ffffff; padding:12px 16px; min-height:44px; border-radius:8px; border:1.5px solid {{ dentistBd.any }}; background:{{ dentistBg.any }}; transition:border-color .2s, background .2s;">{{ dentistMark.any }}No preference</button>
+        <button onClick="{{ pickDentist.eugene }}" style="cursor:pointer; font-family:'Figtree',sans-serif; font-size:14.5px; font-weight:600; color:#ffffff; padding:12px 16px; min-height:44px; border-radius:8px; border:1.5px solid {{ dentistBd.eugene }}; background:{{ dentistBg.eugene }}; transition:border-color .2s, background .2s;">{{ dentistMark.eugene }}Dr Eugene</button>
+        <button onClick="{{ pickDentist.sahithi }}" style="cursor:pointer; font-family:'Figtree',sans-serif; font-size:14.5px; font-weight:600; color:#ffffff; padding:12px 16px; min-height:44px; border-radius:8px; border:1.5px solid {{ dentistBd.sahithi }}; background:{{ dentistBg.sahithi }}; transition:border-color .2s, background .2s;">{{ dentistMark.sahithi }}Dr Sahithi</button>
+        <button onClick="{{ pickDentist.faisal }}" style="cursor:pointer; font-family:'Figtree',sans-serif; font-size:14.5px; font-weight:600; color:#ffffff; padding:12px 16px; min-height:44px; border-radius:8px; border:1.5px solid {{ dentistBd.faisal }}; background:{{ dentistBg.faisal }}; transition:border-color .2s, background .2s;">{{ dentistMark.faisal }}Dr Faisal</button>
+      </div>
+      <p style="margin:0 0 12px; font-weight:700; font-size:16px; color:#ffffff;">When suits you?</p>
+      <div style="display:flex; flex-wrap:wrap; gap:9px; margin-bottom:26px;">
+        <button onClick="{{ pickWhen.asap }}" style="cursor:pointer; font-family:'Figtree',sans-serif; font-size:14.5px; font-weight:600; color:#ffffff; padding:12px 16px; min-height:44px; border-radius:8px; border:1.5px solid {{ whenBd.asap }}; background:{{ whenBg.asap }}; transition:border-color .2s, background .2s;">{{ whenMark.asap }}As soon as possible</button>
+        <button onClick="{{ pickWhen.am }}" style="cursor:pointer; font-family:'Figtree',sans-serif; font-size:14.5px; font-weight:600; color:#ffffff; padding:12px 16px; min-height:44px; border-radius:8px; border:1.5px solid {{ whenBd.am }}; background:{{ whenBg.am }}; transition:border-color .2s, background .2s;">{{ whenMark.am }}Weekday mornings</button>
+        <button onClick="{{ pickWhen.pm }}" style="cursor:pointer; font-family:'Figtree',sans-serif; font-size:14.5px; font-weight:600; color:#ffffff; padding:12px 16px; min-height:44px; border-radius:8px; border:1.5px solid {{ whenBd.pm }}; background:{{ whenBg.pm }}; transition:border-color .2s, background .2s;">{{ whenMark.pm }}Weekday afternoons</button>
+        <button onClick="{{ pickWhen.sat }}" style="cursor:pointer; font-family:'Figtree',sans-serif; font-size:14.5px; font-weight:600; color:#ffffff; padding:12px 16px; min-height:44px; border-radius:8px; border:1.5px solid {{ whenBd.sat }}; background:{{ whenBg.sat }}; transition:border-color .2s, background .2s;">{{ whenMark.sat }}The monthly Saturday</button>
+      </div>
+      <p style="margin:0 0 12px; font-weight:700; font-size:16px; color:#ffffff;">Anything we should know?</p>
+      <div style="display:flex; flex-wrap:wrap; gap:9px;">
+        <button onClick="{{ toggleAnxious }}" style="cursor:pointer; font-family:'Figtree',sans-serif; font-size:14.5px; font-weight:600; color:#ffffff; padding:12px 16px; min-height:44px; border-radius:8px; border:1.5px solid {{ anxiousBd }}; background:{{ anxiousBg }}; transition:border-color .2s, background .2s;">{{ anxiousMark }}I'm nervous about dental visits</button>
+        <button onClick="{{ toggleFund }}" style="cursor:pointer; font-family:'Figtree',sans-serif; font-size:14.5px; font-weight:600; color:#ffffff; padding:12px 16px; min-height:44px; border-radius:8px; border:1.5px solid {{ fundBd }}; background:{{ fundBg }}; transition:border-color .2s, background .2s;">{{ fundMark }}I have private health cover</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isStep3 }}" hint-placeholder-val="{{ false }}">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin-bottom:14px;">
+        <label style="display:block;">
+          <span style="display:block; font-size:12.5px; font-weight:700; color:#a7aca8; margin-bottom:6px;">Your name</span>
+          <input type="text" value="{{ name }}" onChange="{{ onName }}" placeholder="Jane Smith" style="width:100%; box-sizing:border-box; font-family:'Figtree',sans-serif; font-size:15px; color:#ffffff; background:#16181a; border:1.5px solid #33383a; border-radius:8px; padding:13px 14px; min-height:46px;">
+        </label>
+        <label style="display:block;">
+          <span style="display:block; font-size:12.5px; font-weight:700; color:#a7aca8; margin-bottom:6px;">Best number to call</span>
+          <input type="tel" value="{{ phone }}" onChange="{{ onPhone }}" placeholder="0400 000 000" style="width:100%; box-sizing:border-box; font-family:'Figtree',sans-serif; font-size:15px; color:#ffffff; background:#16181a; border:1.5px solid #33383a; border-radius:8px; padding:13px 14px; min-height:46px;">
+        </label>
+      </div>
+      <label style="display:block; margin-bottom:14px;">
+        <span style="display:block; font-size:12.5px; font-weight:700; color:#a7aca8; margin-bottom:6px;">Email <span style="font-weight:500; color:#7d827e;">(optional)</span></span>
+        <input type="email" value="{{ email }}" onChange="{{ onEmail }}" placeholder="jane@example.com.au" style="width:100%; box-sizing:border-box; font-family:'Figtree',sans-serif; font-size:15px; color:#ffffff; background:#16181a; border:1.5px solid #33383a; border-radius:8px; padding:13px 14px; min-height:46px;">
+      </label>
+      <label style="display:block; margin-bottom:6px;">
+        <span style="display:block; font-size:12.5px; font-weight:700; color:#a7aca8; margin-bottom:6px;">Anything else <span style="font-weight:500; color:#7d827e;">(optional)</span></span>
+        <textarea rows="3" value="{{ notes }}" onChange="{{ onNotes }}" placeholder="Which tooth, how long it's been sore, your health fund…" style="width:100%; box-sizing:border-box; font-family:'Figtree',sans-serif; font-size:15px; line-height:1.5; color:#ffffff; background:#16181a; border:1.5px solid #33383a; border-radius:8px; padding:13px 14px; resize:vertical;"></textarea>
+      </label>
+      <p style="margin:0; font-size:12.5px; line-height:1.55; color:#7d827e;">We only use these details to contact you about this appointment. Nothing is booked until reception confirms it with you.</p>
+    </sc-if>
+
+    <sc-if value="{{ formError }}" hint-placeholder-val="{{ false }}">
+      <p style="margin:16px 0 0; font-size:14px; font-weight:600; color:#ff9b8a;">{{ formError }}</p>
+    </sc-if>
+
+    <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:24px; padding-top:20px; border-top:1px solid #2b2f31;">
+      <sc-if value="{{ canGoBack }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ back }}" style="cursor:pointer; font-family:'Figtree',sans-serif; font-size:15px; font-weight:700; color:#ffffff; background:none; border:1.5px solid #3a3f41; border-radius:8px; padding:14px 22px; min-height:48px; transition:border-color .2s, background .2s;" style-hover="border-color:#5ed374; background:#1e2224;">Back</button>
+      </sc-if>
+      <button onClick="{{ next }}" style="cursor:pointer; font-family:'Figtree',sans-serif; font-size:15.5px; font-weight:700; color:#ffffff; background:#2fae4f; border:none; border-radius:8px; padding:15px 28px; min-height:48px; transition:background .2s ease, transform .2s ease;" style-hover="background:#289945; transform:translateY(-2px);">{{ nextLabel }}</button>
+      <a href="tel:0895347946" style="font-size:14.5px; font-weight:700; color:#cbcfca; margin-left:4px;" style-hover="color:#5ed374;">or just call (08) 9534 7946</a>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+    <div>
+      <div style="width:52px; height:52px; border-radius:50%; background:#2fae4f; display:flex; align-items:center; justify-content:center; font-size:26px; color:#ffffff; margin-bottom:18px;">✓</div>
+      <p style="margin:0 0 10px; font-family:'Bricolage Grotesque',sans-serif; font-size:26px; font-weight:600; color:#ffffff;">Thanks {{ name }}, request received</p>
+      <p style="margin:0 0 20px; font-size:15.5px; line-height:1.6; color:#b6bab6; max-width:46ch;">Reception will call {{ phone }} to lock in a time, usually within a few hours during business hours. If it's urgent, ring us and we'll sort it now.</p>
+      <div style="display:grid; gap:8px; font-size:14.5px; color:#cbcfca; background:#16181a; border:1px solid #2b2f31; border-radius:10px; padding:18px 20px; margin-bottom:22px;">
+        <span><strong style="color:#ffffff;">Reason:</strong> {{ summaryReason }}</span>
+        <span><strong style="color:#ffffff;">Dentist:</strong> {{ summaryDentist }}</span>
+        <span><strong style="color:#ffffff;">Preferred time:</strong> {{ summaryWhen }}</span>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="tel:0895347946" style="background:#2fae4f; color:#ffffff; font-weight:700; font-size:15.5px; padding:15px 26px; border-radius:8px; min-height:48px; display:inline-flex; align-items:center;" style-hover="color:#ffffff; background:#289945;">Call (08) 9534 7946</a>
+        <button onClick="{{ reset }}" style="cursor:pointer; font-family:'Figtree',sans-serif; font-size:15px; font-weight:700; color:#ffffff; background:none; border:1.5px solid #3a3f41; border-radius:8px; padding:14px 22px; min-height:48px;" style-hover="border-color:#5ed374; background:#1e2224;">Send another request</button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;$preview&quot;: { &quot;width&quot;: 620, &quot;height&quot;: 520 },
+  &quot;onSubmitted&quot;: { &quot;editor&quot;: null, &quot;tsType&quot;: &quot;(data: object) =&gt; void&quot; }
+}">
+class Component extends DCLogic {
+  state = {
+    step: 1, submitted: false, error: '',
+    reason: '', patient: '', dentist: '', when: '',
+    anxious: false, fund: false,
+    name: '', phone: '', email: '', notes: ''
+  };
+  SEL = { on: { bg: '#2fae4f', bd: '#2fae4f' }, off: { bg: '#1e2224', bd: '#33383a' } };
+  LABELS = {
+    reason: { checkup: 'Check-up & clean', pain: 'Toothache or emergency', cosmetic: 'Cosmetic or whitening', align: 'Invisalign or braces', implant: 'Missing teeth or implants', kids: "A child's visit" },
+    dentist: { any: 'No preference', eugene: 'Dr Eugene', sahithi: 'Dr Sahithi', faisal: 'Dr Faisal' },
+    when: { asap: 'As soon as possible', am: 'Weekday mornings', pm: 'Weekday afternoons', sat: 'The monthly Saturday' }
+  };
+  pickers(field, keys) {
+    const on = {}, bg = {}, bd = {}, mark = {};
+    keys.forEach(k => {
+      on[k] = () => this.setState({ [field]: k, error: '' });
+      const active = this.state[field] === k;
+      const sel = active ? this.SEL.on : this.SEL.off;
+      bg[k] = sel.bg; bd[k] = sel.bd; mark[k] = active ? '\u2713 ' : '';
+    });
+    return { on, bg, bd, mark };
+  }
+  advance = () => {
+    const s = this.state;
+    if (s.step === 1) {
+      if (!s.reason) return this.setState({ error: 'Pick what you need seen to so we can allow the right time.' });
+      return this.setState({ step: 2, error: '' });
+    }
+    if (s.step === 2) return this.setState({ step: 3, error: '' });
+    if (!s.name.trim() || !s.phone.trim()) return this.setState({ error: 'We need a name and a number to call you back on.' });
+    if (typeof this.props.onSubmitted === 'function') this.props.onSubmitted(s);
+    return this.setState({ submitted: true, error: '' });
+  };
+  renderVals() {
+    const s = this.state;
+    const R = this.pickers('reason', ['checkup', 'pain', 'cosmetic', 'align', 'implant', 'kids']);
+    const P = this.pickers('patient', ['new', 'existing']);
+    const D = this.pickers('dentist', ['any', 'eugene', 'sahithi', 'faisal']);
+    const W = this.pickers('when', ['asap', 'am', 'pm', 'sat']);
+    const flag = v => (v ? this.SEL.on : this.SEL.off);
+    const stepNames = { 1: 'Why you\u2019re coming in', 2: 'Who and when', 3: 'Your details' };
+    return {
+      step: s.step,
+      stepName: stepNames[s.step],
+      stepPct: (s.step / 3 * 100) + '%',
+      isStep1: s.step === 1, isStep2: s.step === 2, isStep3: s.step === 3,
+      canGoBack: s.step > 1,
+      nextLabel: s.step === 3 ? 'Request my appointment' : 'Continue',
+      next: this.advance,
+      back: () => this.setState(st => ({ step: Math.max(1, st.step - 1), error: '' })),
+      submitted: s.submitted,
+      notSubmitted: !s.submitted,
+      formError: s.error,
+      reset: () => this.setState({ submitted: false, step: 1, error: '', reason: '', patient: '', dentist: '', when: '', anxious: false, fund: false, name: '', phone: '', email: '', notes: '' }),
+
+      pickReason: R.on, reasonBg: R.bg, reasonBd: R.bd, reasonMark: R.mark,
+      pickPatient: P.on, patientBg: P.bg, patientBd: P.bd, patientMark: P.mark,
+      pickDentist: D.on, dentistBg: D.bg, dentistBd: D.bd, dentistMark: D.mark,
+      pickWhen: W.on, whenBg: W.bg, whenBd: W.bd, whenMark: W.mark,
+      toggleAnxious: () => this.setState(st => ({ anxious: !st.anxious })),
+      toggleFund: () => this.setState(st => ({ fund: !st.fund })),
+      anxiousBg: flag(s.anxious).bg, anxiousBd: flag(s.anxious).bd,
+      fundBg: flag(s.fund).bg, fundBd: flag(s.fund).bd,
+      anxiousMark: s.anxious ? '\u2713 ' : '',
+      fundMark: s.fund ? '\u2713 ' : '',
+
+      name: s.name, phone: s.phone, email: s.email, notes: s.notes,
+      onName: e => this.setState({ name: e.target.value, error: '' }),
+      onPhone: e => this.setState({ phone: e.target.value, error: '' }),
+      onEmail: e => this.setState({ email: e.target.value }),
+      onNotes: e => this.setState({ notes: e.target.value }),
+
+      summaryReason: this.LABELS.reason[s.reason] || 'Not specified',
+      summaryDentist: this.LABELS.dentist[s.dentist] || 'No preference',
+      summaryWhen: this.LABELS.when[s.when] || 'Whatever suits you'
+    };
+  }
+}
+</script>
+</body>
+</html>
